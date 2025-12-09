@@ -1,0 +1,28 @@
+<!--Create a <div id="countdown"></div> that shows a countdown from 10 to 0 using setInterval().
+ When it reaches 0, stop the interval and update the div text to "Time’s Up!" using setTimeout().-->
+ <!DOCTYPE html>
+ <html lang="en" >
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width:device-width" initial-scale="1.0">
+        <title>Taskone</title>
+    </head>
+    <body>
+        <div id="countdown"></div>
+        <script>
+            const countDown=document.getElementById("countdown")
+            let count=10
+            let interval=setInterval(()=>{ 
+            countDown.innerText=count;
+             count--
+             
+            if(count===0){
+                clearInterval(interval);
+                setTimeout(()=>{
+                  countDown.innerText="Times Up"
+                 })
+            } 
+          },1000)  
+        </script>
+    </body>
+ </html>

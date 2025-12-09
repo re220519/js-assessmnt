@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+ <html lang="en" >
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width" initial-scale="1.0">
+        <title>Tasktwo</title>
+    </head>
+    <body>
+        <script>
+            let student={ id: 1, name: "John" }
+let s=localStorage.setItem("userdata",student);
+console.log(student);
+let jsonstring=JSON.stringify(s);
+console.log(jsonstring);
+
+let normal=localStorage.getItem(jsonstring);
+let js=JSON.parse(normal);
+console.log(js);
+        </script>
+
+    </body>
+ </html>

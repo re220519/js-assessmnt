@@ -1,0 +1,48 @@
+<!--Display Posts with a “View Details” Button
+Fetch all posts from
+👉 https://jsonplaceholder.typicode.com/posts
+Display the first 5 post titles in a list, each with a “View Details” button.
+When clicked, show the full post body below the title.
+Expected DOM Example:
+Post 1 Title [View Details]
+Post 2 Title [View Details]
+(when clicked)
+Post 1 Body: Lorem ipsum dolor sit amet...
+Hint:
+Use dynamic button creation and event listeners.-->
+ <!DOCTYPE html>
+ <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width" initial-scale="1.0">
+        <title>task3</title>
+    </head>
+    <body>
+        <ul id="list">
+
+        </ul>
+        <script>
+            const listitem=document.getElementById("list")
+            const apiurl="https://jsonplaceholder.typicode.com/posts"
+            fetch(apiurl)
+            .then((response)=>{
+                return response.json();
+            })
+            .then((d)=>{
+                const s=d.slice(0,5)
+                console.log(s);
+                const lists=document.createElement('li')
+                
+                lists.innerText=s.map(n=>n.title)
+                listitem.appendChild(lists)
+                
+                
+
+            })
+            .catch((err)=>{
+                console.log(err);
+            })
+        </script>
+
+    </body>
+ </html>
